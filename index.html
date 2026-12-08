@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Photography Studio | Book Your Session</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2C3E50',
+                        secondary: '#D4A574',
+                        light: '#F8F6F3',
+                        dark: '#1A1A1A',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            }
+            .btn-gold {
+                @apply bg-secondary text-white px-6 py-3 rounded-md font-medium transition-all hover:bg-[#c49664] hover:shadow-lg;
+            }
+            .btn-outline {
+                @apply border-2 border-secondary text-secondary px-6 py-3 rounded-md font-medium transition-all hover:bg-secondary hover:text-white;
+            }
+        }
+    </style>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light text-primary min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/95 backdrop-blur-sm shadow-sm z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <a href="#" class="text-2xl font-serif font-bold text-primary">Lumina<span class="text-secondary">.</span></a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="hover:text-secondary transition-colors">Home</a>
+                    <a href="#packages" class="hover:text-secondary transition-colors">Packages</a>
+                    <a href="#booking" class="hover:text-secondary transition-colors">Book Now</a>
+                    <a href="#gallery" class="hover:text-secondary transition-colors">Gallery</a>
+                    <a href="#contact" class="hover:text-secondary transition-colors">Contact</a>
+                </div>
+                <button class="md:hidden text-primary text-xl" id="mobileMenuBtn">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+            <div id="mobileMenu" class="hidden md:hidden pb-4 space-y-3">
+                <a href="#home" class="block hover:text-secondary">Home</a>
+                <a href="#packages" class="block hover:text-secondary">Packages</a>
+                <a href="#booking" class="block hover:text-secondary">Book Now</a>
+                <a href="#gallery" class="block hover:text-secondary">Gallery</a>
+                <a href="#contact" class="block hover:text-secondary">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-24 md:pt-0 min-h-screen flex items-center bg-gradient-to-br from-primary/95 to-primary/80 text-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-serif font-bold leading-tight mb-6">
+                        Capture Your <span class="text-secondary">Beautiful Moments</span>
+                    </h1>
+                    <p class="text-lg text-gray-200 mb-8 max-w-lg">Professional photography services for portraits, weddings, family sessions, and special events. Book your session online in minutes.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#packages" class="btn-gold">View Packages</a>
+                        <a href="#booking" class="btn-outline border-white text-white hover:bg-white/10">Book Now</a>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2 rounded-2xl overflow-hidden shadow-2xl">
+                    <img src="https://picsum.photos/id/1068/800/600" alt="Photography" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="py-24 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-serif font-bold text-primary mb-4">Choose Your Session</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Select the perfect package for your needs. Book online and secure your date with a deposit or full payment.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-light rounded-xl p-8 card-hover border border-gray-100" data-package="portrait" data-price="3500" data-name="Portrait Session">
+                    <h3 class="text-xl font-serif font-semibold mb-2">Portrait Session</h3>
+                    <p class="text-gray-500 text-sm mb-4">Individual / Couple</p>
+                    <p class="text-3xl font-bold text-primary mb-6">₱3,500</p>
+                    <ul class="space-y-2 mb-8 text-sm">
+                        <li class="flex items-start"><i class="fa fa-check text-secondary mt-1 mr-2"></i> 1-hour session</li>
+                        <li class="flex items-start"><i class="fa fa-check text-secondary mt-1 mr-2"></i> 15 edited high-res photos</li>
+                        <li class="flex items-start"><i class="fa fa-check text-secondary mt-1 mr-2"></i> 1 location within Bacolod</li>
+                        <li class="flex items-start"><i class="fa fa-check text-secondary mt-1 mr-2"></i> Digital delivery</li>
+                    </ul>
+                    <button class="w-full btn-gold select-package">Select Package</button>
+                </div>
+
+                <div class="bg-light rounded-xl p-8 card-hover border-2 border-secondary relative" data-package="family" data-price="6500" data-name="Family Session">
+                    <div class="absolute top-0 right-0 bg-secondary text-white text-xs font-bold px-3 py-1">Popular</div>
+                    <h3 class="text-xl font-serif font-semibold mb-2">Family Session</h3>
+                    <p class="text-gray-500 text-sm mb-4">Up to 6 people</p>
+                    <p class="text-3xl font-bold text-primary mb-6">₱6,500</p>
+                    <ul class="space-y-2 mb-8 text-sm">
+                        <li class="flex items-start"><i class="fa fa-check text-secondary mt-1 mr-2"></i> 2-hour session</li>
+                        <li class="flex items-start"><i class="fa fa-check text-secondary mt-1 mr-2"></i> 30 edited high-res photos</li>
+                        <li class="flex items-start"><i class="fa fa-check text-secondary mt-1 mr-2"></i> 2 location options</li>
+                        <li class="flex items-start"><i class="fa fa-check text-secondary mt-1 mr-2"></i> Digital gallery + 5 prints</li>
+                    </ul>
+                    <button class="w-full btn-gold select-package">Select Package</button>
+                </div>
+
+                <div class="bg-light rounded-xl p-8 card-hover border border-gray-100" data-package="wedding" data-price="25000" data-name="Wedding Coverage">
+                    <h3 class="text-xl font-serif font-semibold mb-2">Wedding Coverage</h3>
+                    <p class="text-gray-500 text-sm mb-4">Full day event</p>
+                    <p class="text-3xl font-bold text-primary mb-6">₱25,000</p>
+                    <ul class="space-y-2 mb-8 text-sm">
+                        <li class="flex items-start"><i class="fa fa-check text-secondary mt-1 mr-2"></i> 8-hour coverage</li>
+                        <li class="flex items-start"><i class="fa fa-check text-secondary mt-1 mr-2"></i> 300+ edited photos</li>
+                        <li class="flex items-start"><i class="fa fa-check text-secondary mt-1 mr-2"></i> Pre-wedding portrait</li>
+                        <li class="flex items-start"><i class="fa fa-check text-secondary mt-1 mr-2"></i> Premium album included</li>
+                    </ul>
+                    <button class="w-full btn-gold select-package">Select Package</button>
+                </div>
+
+                <div class="bg-light rounded-xl p-8 card-hover border border-gray-100" data-package="event" data-price="8000" data-name="Special Event">
+                    <h3 class="text-xl font-serif font-semibold mb-2">Special Event</h3>
+                    <p class="text-gray-500 text-sm mb-4">Birthdays, Debut, Baptism</p>
+                    <p class="text-3xl font-bold text-primary mb-6">₱8,000</p>
+                    <ul class="space-y-2 mb-8 text-sm">
+                        <li class="flex items-start"><i class="fa fa-check text-secondary mt-1 mr-2"></i> 4-hour session</li>
+                        <li class="flex items-start"><i class="fa fa-check text-secondary mt-1 mr-2"></i> 80 edited high-res photos</li>
+                        <li class="flex items-start"><i class="fa fa-check text-secondary mt-1 mr-2"></i> Online gallery</li>
+                        <li class="flex items-start"><i class="fa fa-check text-secondary mt-1 mr-2"></i> Same-day sneak peek</li>
+                    </ul>
+                    <button class="w-full btn-gold select-package">Select Package</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Preview -->
+    <section id="gallery" class="py-24 bg-light">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-serif font-bold text-primary mb-4">Our Work</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">A glimpse of our photography sessions</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <img src="https://picsum.photos/id/1019/400/300" alt="Gallery 1" class="w-full h-48 object-cover rounded-lg">
+                <img src="https://picsum.photos/id/1027/400/300" alt="Gallery 2" class="w-full h-48 object-cover rounded-lg">
+                <img src="https://picsum.photos/id/1035/400/300" alt="Gallery 3" class="w-full h-48 object-cover rounded-lg">
+                <img src="https://picsum.photos/id/1040/400/300" alt="Gallery 4" class="w-full h-48 object-cover rounded-lg">
+            </div>
+        </div>
+    </section>
+
+        <!-- Booking Section -->
+    <section id="booking" class="py-24 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-serif font-bold text-primary mb-4">Book Your Session</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Complete the form below to reserve your date. A 50% deposit is required to confirm your booking.</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-light rounded-2xl shadow-lg p-6 md:p-10">
+                <!-- Selected Package Display -->
+                <div id="selectedPackageDisplay" class="hidden mb-8 p-4 bg-secondary/10 rounded-lg border border-secondary/20">
+                    <p class="text-sm text-gray-500">Selected Package:</p>
+                    <h4 id="selectedPackageName" class="text-lg font-semibold text-primary"></h4>
+                    <p id="selectedPackagePrice" class="text-xl font-bold text-secondary"></p>
+                </div>
+
+                <form id="bookingForm" class="space-y-6">
+                    <input type="hidden" id="packageName">
+                    <input type="hidden" id="packagePrice">
+
+                    <!-- Step 1: Date & Time -->
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-serif font-semibold">1. Select Date & Time</h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="bookingDate" class="block text-sm font-medium text-gray-700 mb-2">Preferred Date *</label>
+                                <input type="date" id="bookingDate" required 
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary">
+                            </div>
+                            <div>
+                                <label for="bookingTime" class="block text-sm font-medium text-gray-700 mb-2">Preferred Time *</label>
+                                <select id="bookingTime" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary">
+                                    <option value="">Select a time</option>
+                                    <option value="09:00">9:00 AM</option>
+                                    <option value="10:00">10:00 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="13:00">1:00 PM</option>
+                                    <option value="14:00">2:00 PM</option>
+                                    <option value="15:00">3:00 PM</option>
+                                    <option value="16:00">4:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="location" class="block text-sm font-medium text-gray-700 mb-2">Preferred Location</label>
+                            <input type="text" id="location" placeholder="Studio / Outdoor location / Your venue"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary">
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Your Information ← THIS IS WHERE USERS INPUT THEIR DETAILS -->
+                    <div class="space-y-4 pt-6 border-t border-gray-200">
+                        <h3 class="text-lg font-serif font-semibold">2. Your Information</h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="fullName" class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+                                <input type="text" id="fullName" placeholder="Juan Dela Cruz" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary">
+                            </div>
+                            <div>
+                                <label for="contactNumber" class="block text-sm font-medium text-gray-700 mb-2">Contact Number *</label>
+                                <input type="tel" id="contactNumber" placeholder="09XX-XXX-XXXX" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                            <input type="email" id="email" placeholder="your@email.com" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary">
+                        </div>
+                        <div>
+                            <label for="notes" class="block text-sm font-medium text-gray-700 mb-2">Special Requests / Notes</label>
+                            <textarea id="notes" rows="4" placeholder="Tell us about your session, special requests, or questions..."
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Payment Option -->
+                    <div class="space-y-4 pt-6 border-t border-gray-200">
+                        <h3 class="text-lg font-serif font-semibold">3. Payment Option</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center p-4 border border-gray-200 rounded-lg cursor-pointer hover:bg-secondary/5 transition-colors">
+                                <input type="radio" name="paymentOption" value="deposit" class="mr-3 text-secondary" checked>
+                                <div>
+                                    <span class="font-medium">Pay 50% Deposit</span>
+                                    <span class="text-gray-500 text-sm ml-2">(Required to reserve your date)</span>
+                                </div>
+                            </label>
+                            <label class="flex items-center p-4 border border-gray-200 rounded-lg cursor-pointer hover:bg-secondary/5 transition-colors">
+                                <input type="radio" name="paymentOption" value="full" class="mr-3 text-secondary">
+                                <div>
+                                    <span class="font-medium">Pay Full Amount</span>
+                                    <span class="text-gray-500 text-sm ml-2">(Complete payment)</span>
+                                </div>
+                            </label>
+                        </div>
+                        <p class="text-sm text-gray-500">Payment methods: GCash, Bank Transfer, or Cash at studio. We'll send payment instructions after submission.</p>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="pt-6 text-center">
+                        <button type="submit" class="btn-gold text-lg px-10 py-4 w-full md:w-auto">
+                            <i class="fa fa-calendar-check-o mr-2"></i> Submit Booking
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Success Message -->
+                <div id="successMessage" class="hidden mt-8 p-6 bg-green-50 border border-green-200 rounded-lg text-center">
+                    <i class="fa fa-check-circle text-4xl text-green-500 mb-4"></i>
+                    <h3 class="text-xl font-semibold text-green-700">Booking Submitted!</h3>
+                    <p class="text-green-600 mt-2">Thank you! We'll confirm your booking within 24 hours. Check your email for payment instructions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-light">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-serif font-bold text-primary mb-4">Get In Touch</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Have questions? We'd love to hear from you. Reach out anytime and we'll get back to you as soon as possible.</p>
+            </div>
+
+            <div class="max-w-3xl mx-auto">
+                <div class="space-y-8">
+                    <!-- Contact Info -->
+                    <div class="space-y-8">
+                        <h3 class="text-xl font-serif font-semibold text-primary text-center">Contact Information</h3>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fa fa-map-marker text-secondary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-primary">Studio Location</h4>
+                                <p class="text-gray-600">Bacolod City, Negros Occidental<br>Western Visayas, Philippines</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fa fa-phone text-secondary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-primary">Phone / Mobile</h4>
+                                <p class="text-gray-600">+63 912 345 6789<br>+63 34 123 4567</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fa fa-envelope text-secondary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-primary">Email Address</h4>
+                                <p class="text-gray-600">info@luminaphotography.ph<br>bookings@luminaphotography.ph</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fa fa-clock-o text-secondary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-primary">Business Hours</h4>
+                                <p class="text-gray-600">Monday – Saturday: 9:00 AM – 6:00 PM<br>Sunday: By Appointment Only</p>
+                            </div>
+                        </div>
+
+                        <!-- Social Media -->
+                        <div class="pt-4 text-center">
+                            <h4 class="font-medium text-primary mb-3">Follow Us</h4>
+                            <div class="flex justify-center space-x-4">
+                                <a href="#" class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-secondary transition-colors">
+                                    <i class="fa fa-facebook"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-secondary transition-colors">
+                                    <i class="fa fa-instagram"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-secondary transition-colors">
+                                    <i class="fa fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h3 class="text-2xl font-serif font-bold mb-2">Lumina<span class="text-secondary">.</span> Photography Studio</h3>
+            <p class="text-gray-400 mb-6">Capturing beautiful moments since 2024 — Bacolod City, Philippines</p>
+            <p class="text-sm text-gray-500">© 2026 Lumina Photography Studio. All rights reserved.</p>
+        </div>
+    </footer>
